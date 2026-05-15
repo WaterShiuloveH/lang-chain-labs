@@ -26,9 +26,8 @@ This project is designed to help you learn LangChain by building a tool that ing
    - Create a Python virtual environment
    - Install:
      - `langchain`
-     - `openai`
-     - `chromadb`
-     - `pypdf` or `pdfplumber`
+
+- `langchain-openai`
 
 4. Configure API access
    - Set `OPENAI_API_KEY`
@@ -69,3 +68,41 @@ This project is designed to help you learn LangChain by building a tool that ing
 
 - This project is a practical introduction to LangChain concepts: ingestion, embeddings, retrieval, and summarization.
 - The first version should focus on one paper at a time and produce a clean academic-style summary.
+
+## Usage
+
+1. Create and activate a Python virtual environment:
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Provide your credentials and PDF path:
+   - either with environment variables:
+     ```bash
+     export OPENAI_API_KEY="your_api_key"
+     export PDF_PATH="/path/to/your/paper.pdf"
+     ```
+   - or with a `.env` file:
+     ```bash
+     cp .env.example .env
+     # then edit .env with your values
+     ```
+
+4. Run the script:
+
+   ```bash
+   python main.py --pdf-path "/path/to/your/paper.pdf"
+   ```
+
+5. Optional flags:
+   - `--openai-api-key` to pass the key directly
+   - `--persist-dir` to change the Chroma store directory
+   - `--chunk-size` and `--chunk-overlap` to tune document splitting
